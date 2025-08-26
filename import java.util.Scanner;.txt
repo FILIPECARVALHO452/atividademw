@@ -1,0 +1,42 @@
+import java.util.Scanner;
+
+public class ServicoConta {
+    public void criarConta(String nomeUsuario, String emailUsuario) {
+        System.out.println("Conta criada para usuário: " + nomeUsuario);
+
+        ServicoEmail servicoEmail = new ServicoEmail();
+        servicoEmail.enviarConfirmacaoEmail(emailUsuario);
+
+        ServicoLog servicoLog = new ServicoLog();
+        servicoLog.registrarCriacaoConta(nomeUsuario);
+    }
+}
+
+class ServicoEmail {
+    public void enviarConfirmacaoEmail(String emailUsuario) {
+        System.out.println("E-mail de confirmação enviado para: " + emailUsuario);
+    }
+}
+
+class ServicoLog {
+    public void registrarCriacaoConta(String nomeUsuario) {
+        System.out.println("Criação da conta registrada no log para: " + nomeUsuario);
+    }
+}
+
+public class Principal {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Digite o nome de usuário: ");
+        String nomeUsuario = scanner.nextLine();
+
+        System.out.print("Digite o e-mail: ");
+        String emailUsuario = scanner.nextLine();
+
+        ServicoConta servicoConta = new ServicoConta();
+        servicoConta.criarConta(nomeUsuario, emailUsuario);
+
+        scanner.close()
+    }
+}
